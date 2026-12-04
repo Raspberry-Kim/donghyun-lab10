@@ -157,7 +157,7 @@ function log(html){ const li=document.createElement('li'); li.innerHTML=esc(E.jo
 const hpCls=r=>r>0.5?'ok':r>0.2?'mid':'low';
 function hud(){
   $('#party-card').innerHTML=S.party.map((m,i)=>`<div class="pm ${m.hp<=0?'ko':''}"><b>${esc(E.name(m))}</b><small>Lv${m.lv}</small><div class="hpbar"><i class="${hpCls(m.hp/m.maxhp)}" style="width:${Math.round(100*m.hp/m.maxhp)}%"></i></div><span>${m.hp}/${m.maxhp}</span></div>`).join('')+(S.box.length?`<small class="boxnote">상자 ${S.box.length}마리</small>`:'');
-  $('#info-card').innerHTML=[['소지금',S.money.toLocaleString('ko-KR')+'원'],['동현볼',String(S.bag.ball||0)],['상처약',`${S.bag.potion||0} · 좋은 ${S.bag.superpotion||0} · 최고 ${S.bag.hyperpotion||0}`],['배지',`${S.badge} / 3`],['도감',`${Object.keys(S.dex.caught).length} / ${SPECIES.length}`],['걸음·시간',`${S.steps} · ${Math.floor(S.time/60)}초`]].map(([a,b])=>`<div><span>${a}</span><strong>${b}</strong></div>`).join('');
+  $('#info-card').innerHTML=[['소지금',S.money.toLocaleString('ko-KR')+'원'],['동현볼',String(S.bag.ball||0)],['상처약',`${S.bag.potion||0} · 좋은 ${S.bag.superpotion||0} · 최고 ${S.bag.hyperpotion||0}`],['배지',`${S.badge} / 3`],['도감',`${Object.keys(S.dex.caught).length} / ${SPECIES.length}`],['걸은 칸·시간',`${S.steps} · ${Math.floor(S.time/60)}초`]].map(([a,b])=>`<div><span>${a}</span><strong>${b}</strong></div>`).join('');
   $('#turn-badge').textContent=MAPS[S.map].name+(S.battle?' · 전투':''); $('#turn-badge').className='';
 }
 
@@ -179,7 +179,7 @@ function finish(){
   $('#hint').innerHTML='<span><kbd>X</kbd><kbd>↵</kbd>출전 준비로</span>';
 }
 function resultCard(){
-  $('#result-card').innerHTML=`<div><h3 class="win">멈춤단을 물리쳤다 · 동현이구나</h3><div class="rc-grid"><div><span>배지</span><strong>${S.badge} / 3</strong></div><div><span>도감</span><strong>${Object.keys(S.dex.caught).length} / ${SPECIES.length}</strong></div><div><span>걸음</span><strong>${S.steps.toLocaleString('ko-KR')}</strong></div><div><span>시간</span><strong>${Math.floor(S.time/60)}초</strong></div></div><p>X 또는 Enter로 출전 준비로 돌아간다.</p><button id="rc-back">출전 준비로</button></div>`; $('#rc-back').onclick=backToSetup;
+  $('#result-card').innerHTML=`<div><h3 class="win">멈춤단을 물리쳤다 · 동현이구나</h3><div class="rc-grid"><div><span>배지</span><strong>${S.badge} / 3</strong></div><div><span>도감</span><strong>${Object.keys(S.dex.caught).length} / ${SPECIES.length}</strong></div><div><span>걸은 칸</span><strong>${S.steps.toLocaleString('ko-KR')}</strong></div><div><span>시간</span><strong>${Math.floor(S.time/60)}초</strong></div></div><p>X 또는 Enter로 출전 준비로 돌아간다.</p><button id="rc-back">출전 준비로</button></div>`; $('#rc-back').onclick=backToSetup;
   $('#result-card').hidden=false;
 }
 $('#concede').onclick=()=>{ if(!S||mode==='over') return; confirmMenu('포기하고 출전 준비로 돌아갈까?',[['포기한다',backToSetup],['계속 간다',()=>{}]]); };
