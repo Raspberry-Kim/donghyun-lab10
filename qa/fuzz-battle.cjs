@@ -1,5 +1,5 @@
 // 동현몬 전투 무작위 시험: node qa/fuzz-battle.cjs [playwright 경로] [판 수]
-// 야생·트레이너 전투를 무작위 입력으로 많이 돌려 예외(먹통)와 멈춤(상태가 오래 안 바뀜)을 찾는다. 매 걸음 그리기(Render.draw)도 같이 돌려 그리기 예외를 센다.
+// 야생·트레이너 전투를 무작위 입력으로 많이 돌려 예외(먹통)와 멈춤(상태가 오래 안 바뀜)을 찾는다. 매 단계 그리기(Render.draw)도 같이 돌려 그리기 예외를 센다.
 const path=require('path');
 const {chromium}=require(process.argv[2]||'playwright'); const N=+(process.argv[3]||300);
 const file='file://'+path.resolve(__dirname,'..','dist','index.html');
